@@ -5,7 +5,7 @@ from unittest.mock import mock_open, patch
 # LOCAL MODULES
 import sys, os
 sys.path.append(os.path.dirname(__file__).replace('tests', 'src'))
-from nwdocstringchecking import _MessageCollection, Validator, DocStringChecker
+from nwdocstringchecking import _MessageCollectionValidator, Validator, DocStringChecker
 
 # SUPPORT METHODS
 # TEST CLASSES
@@ -15,7 +15,7 @@ class ValidatorTestCase(unittest.TestCase):
 
         # Arrange
         file_path : str = r"C:/NonExistentFile.txt"
-        expected : str = _MessageCollection.provided_file_path_doesnt_exist(file_path)
+        expected : str = _MessageCollectionValidator.provided_file_path_doesnt_exist(file_path)
 
         # Act, Assert
         with patch("os.path.isfile", return_value = False):

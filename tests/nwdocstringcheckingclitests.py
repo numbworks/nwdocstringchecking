@@ -12,7 +12,7 @@ from unittest.mock import MagicMock, Mock, patch
 # LOCAL MODULES
 sys.path.append(os.path.dirname(__file__).replace('tests', 'src'))
 from nwdocstringchecking import DocStringChecker
-from nwdocstringcheckingcli import CLISTRING, _MessageCollection, _MessageCollectionCLIManager, APFactory
+from nwdocstringcheckingcli import CLISTRING, _MessageCollectionAsciiBannerManager, _MessageCollectionCLIManager, APFactory
 from nwdocstringcheckingcli import AsciiBannerManager, CLIManager, CLIValidator, TerminalWindowManager
 
 # SUPPORT METHODS
@@ -26,7 +26,7 @@ class AsciiBannerManagerTestCase(unittest.TestCase):
         with self.assertRaises(ValueError) as context:
             AsciiBannerManager()._AsciiBannerManager__validate(version = None) # type: ignore
 
-        self.assertEqual(_MessageCollection.provided_version_empty_whitespace(), str(context.exception))
+        self.assertEqual(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace(), str(context.exception))
     def test_validate_shouldraisevalueerror_whenversioniswhitespace(self) -> None:
 
         # Arrange
@@ -36,7 +36,7 @@ class AsciiBannerManagerTestCase(unittest.TestCase):
         with self.assertRaises(ValueError) as context:
             AsciiBannerManager()._AsciiBannerManager__validate(version = version) # type: ignore
 
-        self.assertEqual(_MessageCollection.provided_version_empty_whitespace(), str(context.exception))
+        self.assertEqual(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace(), str(context.exception))
     def test_createfiglet_shouldreturnexpectedmaxlength_wheninvoked(self) -> None:
 
         # Arrange
