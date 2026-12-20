@@ -54,6 +54,12 @@ To know more about the package publishing logic, please give a look to the follo
 
 - [docs-nwpublishers-python.md](SeeAlso-nwpublishers/docs-nwpublishers-python.md)
 
+## See Also: `responsibleai`
+
+To understand the AI-related guidelines adopted by this project, please give a look to the following document:
+
+- [docs-responsibleai](SeeAlso-responsibleai/docs-responsibleai.md)
+
 ## See Also: `userguide`
 
 To get started with this project as a user, please give a look to the following document:
