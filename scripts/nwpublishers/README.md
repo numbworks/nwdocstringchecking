@@ -90,7 +90,7 @@ nwdocstringcheckingcli --file_path src/nwdocstringchecking.py
  ##:. ###: ##: ##: ##: ##:::: ##:'##::: ##:
  ##::. ##:. ###. ###:: ########::. ######::
 ..::::..:::...::...:::........::::......:::
-************************Version: 2.0.1*****
+************************Version: 2.0.2*****
 
 file_path: 'src/nwdocstringchecking.py'
 exclude: '[]'
@@ -117,7 +117,7 @@ nwdocstringcheckingcli \
  ##:. ###: ##: ##: ##: ##:::: ##:'##::: ##:
  ##::. ##:. ###. ###:: ########::. ######::
 ..::::..:::...::...:::........::::......:::
-************************Version: 2.0.1*****
+************************Version: 2.0.2*****
 
 file_path: 'src/nwdocstringchecking.py'
 exclude: '['Message', 'Something']'
