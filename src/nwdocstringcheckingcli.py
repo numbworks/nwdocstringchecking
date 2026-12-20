@@ -8,7 +8,7 @@ import subprocess
 from argparse import ArgumentParser, Namespace
 from shutil import get_terminal_size
 from subprocess import CompletedProcess
-from typing import Any, Callable, Final, Optional
+from typing import Callable, Final, Optional
 
 # LOCAL MODULES
 from nwdocstringchecking import DocStringChecker, Validator
@@ -46,11 +46,6 @@ class _MessageCollectionCLIManager():
     @staticmethod
     def all_methods_have_docstrings() -> str:
         return "All methods have docstrings."
-class _MessageCollection(
-        _MessageCollectionAsciiBannerManager,
-        _MessageCollectionCLIManager):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
 
 # CLASSES
 class AsciiBannerManager:
@@ -68,7 +63,7 @@ class AsciiBannerManager:
         """Validates the provided 'version'."""
 
         if not version or not version.strip():
-            raise ValueError(_MessageCollection.provided_version_empty_whitespace())
+            raise ValueError(_MessageCollectionAsciiBannerManager.provided_version_empty_whitespace())
     def __create_figlet(self) -> tuple:
         
         """Returns a tuple containing the figlet and its width."""
@@ -322,7 +317,7 @@ class CLIManager():
             for method in missing:
                 self.__logging_function(method)
         else:
-            self.__logging_function(_MessageCollection.all_methods_have_docstrings())
+            self.__logging_function(_MessageCollectionCLIManager.all_methods_have_docstrings())
 
     def run_and_log(self) -> None:
 

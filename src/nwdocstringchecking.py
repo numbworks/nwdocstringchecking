@@ -20,10 +20,6 @@ class _MessageCollectionValidator():
     @staticmethod
     def provided_file_path_doesnt_exist(file_path : str) -> str:
         return f"The provided 'file_path' doesn't exist: '{file_path}'."
-class _MessageCollection(
-        _MessageCollectionValidator):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
 class Validator():
 
     '''Collects all validation methods.'''
@@ -34,7 +30,7 @@ class Validator():
         '''Returns file_path or raises Exception.'''
         
         if not os.path.isfile(file_path):
-            raise Exception(_MessageCollection.provided_file_path_doesnt_exist(file_path))
+            raise Exception(_MessageCollectionValidator.provided_file_path_doesnt_exist(file_path))
 
 # CLASSES
 class DocStringChecker():
